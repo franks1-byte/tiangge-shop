@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TianggeHub — Local Online Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Tiangge<span>Hub</span></div>
+    <input id="search" type="search" placeholder="Search products…" aria-label="Search products">
+    <button id="cartBtn" class="cart-btn" aria-label="Open cart">🛒 <span id="cartCount">0</span></button>
+  </header>
+
+  <section class="banner">
+    <div>
+      <p class="kicker">12.12 Holiday Sale</p>
+      <h1>Local products, mall-level deals.</h1>
+      <p>Use code <b>LICEO10</b> for 10% off · <b>FREESHIP</b> for free delivery over ₱999</p>
+    </div>
+  </section>
+
+  <main class="layout">
+    <aside class="side">
+      <h3>Category</h3>
+      <div id="categories"></div>
+      <h3>Sort</h3>
+      <select id="sort">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="rating">Top rated</option>
+      </select>
+      <h3>Max price: ₱<span id="maxLabel">3000</span></h3>
+      <input id="maxPrice" type="range" min="50" max="3000" step="50" value="3000">
+    </aside>
+    <section>
+      <p id="resultCount" class="muted"></p>
+      <div id="products" class="products"></div>
+    </section>
+  </main>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <aside id="cart" class="cart" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button id="closeCart" class="x" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-foot">
+      <div class="promo-row">
+        <input id="promoInput" placeholder="Promo code">
+        <button id="applyPromo">Apply</button>
+      </div>
+      <p id="promoMsg" class="muted small"></p>
+      <div class="totals">
+        <div><span>Subtotal</span><span id="subtotal">₱0</span></div>
+        <div><span>Discount</span><span id="discount">−₱0</span></div>
+        <div><span>Delivery</span><span id="shipping">₱0</span></div>
+        <div class="grand"><span>Total</span><span id="total">₱0</span></div>
+      </div>
+      <button id="checkout" class="checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="receipt" class="modal" hidden>
+    <div class="modal-card">
+      <h2>Order placed! 🎉</h2>
+      <p class="muted">This is a demo — no payment was taken.</p>
+      <pre id="receiptText"></pre>
+      <button id="closeReceipt" class="checkout">Continue shopping</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>TianggeHub is a demo commerce project by John Francis. Products and prices are sample data.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
